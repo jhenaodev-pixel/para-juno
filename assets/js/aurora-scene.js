@@ -207,15 +207,15 @@
       const s = this.stops;
       this.cols = {
         lime: s[0], green: s[1], teal: s[2], cyan: s[3], rose: s[4],
-        snowLit: mixRgb([215, 233, 238], s[2], 0.32),
-        snowShade: mixRgb([92, 127, 150], s[3], 0.22),
-        snowWarm: mixRgb([236, 226, 208], s[1], 0.16),
-        iceDeep: mixRgb([9, 30, 45], s[3], 0.12),
-        pineDark: mixRgb([7, 34, 36], s[2], 0.10),
-        pineMid: [14, 62, 58],
-        pineLit: mixRgb([34, 108, 88], s[1], 0.22),
-        roofDark: [19, 39, 54],
-        roofSnow: mixRgb([222, 238, 242], s[2], 0.30)
+        snowLit: mixRgb([246, 238, 220], s[2], 0.18),
+        snowShade: mixRgb([118, 132, 148], s[3], 0.16),
+        snowWarm: mixRgb([244, 232, 210], s[1], 0.14),
+        iceDeep: mixRgb([10, 26, 22], s[3], 0.10),
+        pineDark: mixRgb([8, 34, 26], s[2], 0.08),
+        pineMid: [16, 62, 44],
+        pineLit: mixRgb([44, 118, 82], s[1], 0.18),
+        roofDark: [34, 36, 38],
+        roofSnow: mixRgb([250, 244, 230], s[2], 0.14)
       };
     }
 
@@ -295,18 +295,18 @@
       ctx.filter = 'none';
 
       const sky = ctx.createLinearGradient(0, 0, 0, H * (L.shoreN + 0.02));
-      sky.addColorStop(0, '#020912');
-      sky.addColorStop(0.42, '#051522');
-      sky.addColorStop(0.78, '#0a2030');
-      sky.addColorStop(1, '#0d2a35');
+      sky.addColorStop(0, '#030f0b');
+      sky.addColorStop(0.42, '#071b13');
+      sky.addColorStop(0.78, '#0d2a1d');
+      sky.addColorStop(1, '#143826');
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H);
 
       // Lago: base opaca bajo la orilla.
       const lake = ctx.createLinearGradient(0, H * L.shoreN, 0, H);
-      lake.addColorStop(0, '#0b2434');
-      lake.addColorStop(0.45, '#071a29');
-      lake.addColorStop(1, '#030d17');
+      lake.addColorStop(0, '#143a2a');
+      lake.addColorStop(0.45, '#0b241b');
+      lake.addColorStop(1, '#04100c');
       ctx.fillStyle = lake;
       ctx.fillRect(0, H * L.shoreN, W, H * (1 - L.shoreN) + 1);
 
@@ -318,7 +318,7 @@
         if (st.y > H * (L.hz - 0.04)) continue;
         const tw = 0.58 + 0.42 * Math.sin(t * st.speed + st.phase);
         const a = clamp(0.28 + tw * 0.62, 0, 1);
-        ctx.fillStyle = st.tint === 0 ? 'rgba(235,246,255,' + a + ')' : st.tint === 1 ? 'rgba(255,232,178,' + (a * 0.95) + ')' : 'rgba(160,236,245,' + a + ')';
+        ctx.fillStyle = st.tint === 0 ? 'rgba(255,244,220,' + a + ')' : st.tint === 1 ? 'rgba(255,214,120,' + (a * 0.95) + ')' : 'rgba(170,236,200,' + a + ')';
         ctx.fillRect(st.x, st.y, st.s * B, st.s * B);
         if (st.cross) {
           ctx.globalAlpha = a * 0.42;
@@ -329,8 +329,8 @@
       }
       // Línea de luz muy tenue en el horizonte.
       const hzGlow = ctx.createLinearGradient(0, H * L.hz - 0.09 * H, 0, H * L.hz + 0.02 * H);
-      hzGlow.addColorStop(0, 'rgba(80,190,200,0)');
-      hzGlow.addColorStop(1, css(mixRgb([80, 190, 200], this.cols.teal, 0.45), 0.13));
+      hzGlow.addColorStop(0, 'rgba(255,206,120,0)');
+      hzGlow.addColorStop(1, css(mixRgb([255, 206, 120], this.cols.teal, 0.45), 0.13));
       ctx.fillStyle = hzGlow;
       ctx.fillRect(0, H * L.hz - 0.09 * H, W, 0.11 * H);
     }
@@ -367,9 +367,9 @@
           const gx = li.x * gw, gy = li.y * gh, r = rBase * (li.r || 1);
           const grd = g.createRadialGradient(gx, gy, 0, gx, gy, r);
           if (li.cool) {
-            grd.addColorStop(0, 'rgba(130,238,224,0.42)');
-            grd.addColorStop(0.45, 'rgba(70,180,220,0.13)');
-            grd.addColorStop(1, 'rgba(60,150,210,0)');
+            grd.addColorStop(0, 'rgba(140,236,180,0.42)');
+            grd.addColorStop(0.45, 'rgba(80,190,130,0.13)');
+            grd.addColorStop(1, 'rgba(60,160,110,0)');
           } else {
             grd.addColorStop(0, 'rgba(255,204,120,0.72)');
             grd.addColorStop(0.4, 'rgba(255,158,72,0.2)');

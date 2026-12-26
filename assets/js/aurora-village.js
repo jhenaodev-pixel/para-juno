@@ -90,17 +90,17 @@
     const snowDeep = mixRgb(snow, cols.snowShade, 0.45);
 
     // Paredes.
-    ctx.fillStyle = '#112c3e';
+    ctx.fillStyle = '#1b2a21';
     ctx.fillRect(x0, top, w, h);
     const shW = Math.max(2, Math.round(w * 0.3));
-    ctx.fillStyle = '#0a1d2d';
+    ctx.fillStyle = '#0e1813';
     ctx.fillRect(x0 + w - shW, top, shW, h);
-    ctx.fillStyle = 'rgba(4,14,24,0.28)';
+    ctx.fillStyle = 'rgba(6,14,10,0.3)';
     for (let yy = top + 3; yy < baseY; yy += 3) ctx.fillRect(x0, yy, w, 1);
     // Base de piedra.
-    ctx.fillStyle = '#213c4c';
+    ctx.fillStyle = '#33423a';
     ctx.fillRect(x0, baseY - 2, w, 2);
-    ctx.fillStyle = 'rgba(190,220,228,0.35)';
+    ctx.fillStyle = 'rgba(232,240,228,0.28)';
     for (let xx = x0 + 1; xx < x0 + w; xx += 4) ctx.fillRect(xx, baseY - 2, 1, 1);
 
     // Ventanas encendidas.
@@ -132,7 +132,7 @@
       ctx.fillStyle = css(C.gold, 0.95);
       ctx.fillRect(door.x + door.w - 1, door.y + Math.floor(door.h * 0.55), 1, 1);
       const wy = door.y + 1;
-      ctx.fillStyle = '#34c593';
+      ctx.fillStyle = '#3d9b6c';
       ctx.fillRect(door.x + 1, wy, 1, 1);
       ctx.fillRect(door.x, wy + 1, 1, 1);
       ctx.fillRect(door.x + 2, wy + 1, 1, 1);
@@ -144,9 +144,9 @@
 
     // Chimenea (detrás del tejado).
     if (chimney) {
-      ctx.fillStyle = '#3b2b37';
+      ctx.fillStyle = '#3a2a24';
       ctx.fillRect(chimney.x, chimney.top, chimney.w, chimney.bottom - chimney.top);
-      ctx.fillStyle = '#54394a';
+      ctx.fillStyle = '#553c31';
       ctx.fillRect(chimney.x, chimney.top + 2, 1, 2);
       ctx.fillRect(chimney.x + 2, chimney.top + 5, 1, 2);
       ctx.fillStyle = snow;
@@ -170,12 +170,12 @@
         ctx.fillRect(cx - half, y, Math.min(half, 3), 1);
         ctx.fillRect(cx + half - Math.min(half, 3) + 1, y, Math.min(half, 3), 1);
       } else if (k > snowK + 1) {
-        ctx.fillStyle = 'rgba(4,16,27,0.35)';
+        ctx.fillStyle = 'rgba(6,14,10,0.35)';
         ctx.fillRect(cx - half, y, half * 2 + 1, 1);
       }
     }
     // Alero y carámbanos.
-    ctx.fillStyle = '#0a1824';
+    ctx.fillStyle = '#101a15';
     ctx.fillRect(x0 - 2, top, w + 4, 2);
     ctx.fillStyle = snowDeep;
     ctx.fillRect(x0 - 2, top + 2, w + 4, 1);
@@ -192,7 +192,7 @@
         const px = chimney.x + 1 + Math.sin(ph * 5 + seed * 2 + t * 0.3) * 2.2 * ph + ph * 1.5;
         const py = chimney.top - 2 - ph * 13;
         const sz = 1 + Math.floor(ph * 2.2);
-        ctx.fillStyle = 'rgba(212,232,238,' + (0.36 * (1 - ph)).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(236,240,232,' + (0.36 * (1 - ph)).toFixed(3) + ')';
         ctx.fillRect(Math.round(px), Math.round(py), sz, sz);
       }
     }
@@ -209,8 +209,8 @@
       const h = Math.round((5 + hash1(n * 3.7 + 1.1) * 5) * (0.7 + 0.45 * s));
       const by = Math.round((scene.layout.hz + 0.018 + hash1(n * 1.9) * 0.012) * vh);
       pine(l, x, by, h, {
-        mid: '#0b2f36', dark: '#08242b', lit: '#12454a',
-        snow: css(mixRgb(cols.snowShade, [220, 240, 244], 0.55), 0.9), tiers: 3, slim: 0.36
+        mid: '#12402e', dark: '#0a2c20', lit: '#1c5c40',
+        snow: css(mixRgb(cols.snowShade, [246, 242, 230], 0.55), 0.9), tiers: 3, slim: 0.36
       });
     }
 
@@ -220,7 +220,7 @@
       if (xl < 4) break;
       const hl = Math.round((11 + hash1(i * 5.3 + 1.2) * 6) * s);
       pine(l, xl, geo.baseY + Math.round((hash1(i * 2.1) - 0.5) * 3), hl, {
-        mid: '#0d3d3d', dark: '#082c30', lit: '#1a6156', shadow: 'rgba(3,16,24,0.5)',
+        mid: '#0f3d2c', dark: '#0a2b1f', lit: '#1a5a40', shadow: 'rgba(4,18,12,0.5)',
         snow: css(mixRgb(cols.roofSnow, cols.snowShade, 0.25), 0.95),
         lights: i % 2 === 0 ? 2 : 0, lightCols: LIGHT_COLS, seed: 3 + i, time: t, tiers: 4
       });
@@ -230,7 +230,7 @@
       if (xr > vw - 4) break;
       const hr = Math.round((11 + hash1(i * 4.7 + 6.2) * 6) * s);
       pine(l, xr, geo.baseY + Math.round((hash1(i * 3.3 + 2) - 0.5) * 3), hr, {
-        mid: '#0d3d3d', dark: '#082c30', lit: '#1a6156', shadow: 'rgba(3,16,24,0.5)',
+        mid: '#0f3d2c', dark: '#0a2b1f', lit: '#1a5a40', shadow: 'rgba(4,18,12,0.5)',
         snow: css(mixRgb(cols.roofSnow, cols.snowShade, 0.25), 0.95),
         lights: i % 2 === 1 ? 2 : 0, lightCols: LIGHT_COLS, seed: 11 + i, time: t, tiers: 4
       });
@@ -242,7 +242,7 @@
     // Gran árbol de la aldea.
     const tr = geo.tree;
     pine(l, tr.x, tr.baseY, tr.h, {
-      mid: '#116048', dark: '#0b4038', lit: '#27936a', shadow: 'rgba(3,20,26,0.45)',
+      mid: '#14603f', dark: '#0c3f2b', lit: '#26825a', shadow: 'rgba(4,18,12,0.5)',
       snow: css(mixRgb(cols.roofSnow, [255, 250, 238], 0.3), 0.98),
       lights: 3, lightCols: LIGHT_COLS, seed: tr.seed, time: t,
       tiers: 5, slim: 0.34, star: true, starR: 3, bigLights: true, trunk: '#4a2c1d'
@@ -253,14 +253,14 @@
     const mpR = Math.round(geo.cx + geo.clusterHalf + 3.6 * s);
     if (mpL > 4) {
       pine(l, mpL, geo.baseY + 2, Math.round(19 * s), {
-        mid: '#0e4a44', dark: '#093330', lit: '#1f7860', shadow: 'rgba(3,16,24,0.5)',
+        mid: '#14603f', dark: '#0c3f2b', lit: '#26825a', shadow: 'rgba(4,18,12,0.5)',
         snow: css(cols.roofSnow, 0.96), lights: 3, lightCols: LIGHT_COLS, seed: 21.4, time: t,
         tiers: 4, bigLights: true
       });
     }
     if (mpR < vw - 3) {
       pine(l, mpR, geo.baseY + 2, Math.round(17 * s), {
-        mid: '#0e4a44', dark: '#093330', lit: '#1f7860', shadow: 'rgba(3,16,24,0.5)',
+        mid: '#14603f', dark: '#0c3f2b', lit: '#26825a', shadow: 'rgba(4,18,12,0.5)',
         snow: css(cols.roofSnow, 0.96), lights: 3, lightCols: LIGHT_COLS, seed: 28.9, time: t,
         tiers: 4, bigLights: true
       });
@@ -272,7 +272,7 @@
 
     // Pinos grandes en primer plano.
     const fgOpts = (seed, slim, lights) => ({
-      mid: '#12634f', dark: '#0a443c', lit: '#2b9a73', shadow: 'rgba(2,18,24,0.45)',
+      mid: '#1a724a', dark: '#0f4a32', lit: '#35a06e', shadow: 'rgba(3,18,12,0.45)',
       snow: css(mixRgb(cols.roofSnow, [255, 252, 242], 0.35), 0.98),
       lights, lightCols: LIGHT_COLS, seed, time: t, tiers: 6, slim, bigLights: true, trunk: '#4d2f20'
     });
@@ -292,7 +292,7 @@
   function bank(ctx, vw, vh, side, span, height, cols) {
     const hi = mixRgb(cols.snowLit, [255, 250, 238], 0.5);
     const base = mixRgb(cols.snowLit, cols.snowShade, 0.22);
-    const shadow = mixRgb(cols.snowShade, [8, 30, 48], 0.35);
+    const shadow = mixRgb(cols.snowShade, [6, 24, 18], 0.35);
     for (let i = 0; i < span; i++) {
       const f = i / span;
       const top = vh - Math.round(height * Math.pow(1 - f, 1.7)) - Math.round(Math.sin(f * 11 + (side === 'left' ? 0 : 2)) * 1.1) - 1;
@@ -308,7 +308,7 @@
       ctx.fillStyle = css(shadow, 0.3);
       ctx.fillRect(x, top + Math.max(2, Math.round((vh - top) * 0.55)), 1, 1);
       if (i % 6 === 2) {
-        ctx.fillStyle = css(mixRgb(cols.teal, [230, 246, 250], 0.35), 0.5);
+        ctx.fillStyle = css(mixRgb(cols.teal, [246, 246, 232], 0.35), 0.5);
         ctx.fillRect(x, top + Math.round((vh - top) * 0.4), 1, 1);
       }
     }
@@ -360,7 +360,7 @@
     // Santa y su gorro.
     l.fillStyle = warm;
     px(-2, -5, 2, 2);
-    l.fillStyle = '#ff5f7d';
+    l.fillStyle = '#e35852';
     px(-2, -6, 2, 1);
     px(-1, -7, 1, 1);
     l.fillStyle = '#fff6e4';
@@ -375,7 +375,7 @@
     for (let i = 0; i < ps.length; i++) {
       const p = ps[i];
       l.globalAlpha = clamp(p.alpha, 0.18, 0.94);
-      l.fillStyle = p.size > 1 ? '#f6fcff' : '#dcefff';
+      l.fillStyle = p.size > 1 ? '#fff6e4' : '#f2ead8';
       l.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
     }
     l.globalAlpha = 1;

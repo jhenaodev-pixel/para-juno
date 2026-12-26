@@ -50,27 +50,27 @@
   /* Paletas: de abajo (índice 0) hacia arriba (índice 4) de cada cortina. */
   AN.PALETTES = {
     bosque: {
-      label: 'Bosque',
-      stops: ['#eaff9a', '#62f2a4', '#2be2c4', '#2faefc', '#ff7ac8'].map(AN.hexToRgb),
-      swatch: ['#eaff9a', '#2be2c4', '#2faefc', '#ff7ac8']
+      label: 'Navidad',
+      stops: ['#e35852', '#f3b25a', '#ffe29a', '#5cc98a', '#a6e7b8'].map(AN.hexToRgb),
+      swatch: ['#ffe29a', '#5cc98a', '#e35852', '#f3b25a']
     },
     frambuesa: {
       label: 'Frambuesa',
-      stops: ['#fff1a6', '#ffb45a', '#ff7c74', '#ff5a9b', '#ff6fd8'].map(AN.hexToRgb),
-      swatch: ['#fff1a6', '#ff7c74', '#ff5a9b', '#ff6fd8']
+      stops: ['#d9425b', '#f0645c', '#ff8f7a', '#ffb56e', '#ffe7b0'].map(AN.hexToRgb),
+      swatch: ['#ffe7b0', '#f0645c', '#d9425b', '#ff91a8']
     },
     hielo: {
       label: 'Hielo',
-      stops: ['#f4fff8', '#a8ffe4', '#4de8e2', '#37b4ff', '#98b6ff'].map(AN.hexToRgb),
-      swatch: ['#f4fff8', '#4de8e2', '#37b4ff', '#98b6ff']
+      stops: ['#7bb9d9', '#9ed9cc', '#c7e8e2', '#b7c9e8', '#fffbe8'].map(AN.hexToRgb),
+      swatch: ['#fffbe8', '#9ed9cc', '#7bb9d9', '#b7c9e8']
     }
   };
 
   AN.CEL = {
     cream: AN.hexToRgb('#fff2d2'),
     gold: AN.hexToRgb('#ffd166'),
-    snow: AN.hexToRgb('#e9f7ff'),
-    rose: AN.hexToRgb('#ff8fbe'),
+    snow: AN.hexToRgb('#fff4e0'),
+    rose: AN.hexToRgb('#ff8f7a'),
     warm: AN.hexToRgb('#ffb45e'),
     ember: AN.hexToRgb('#ff8a3d')
   };

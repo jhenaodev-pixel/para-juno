@@ -151,9 +151,9 @@
 
       // Fondo: cielo nocturno con un halo de aurora tras el árbol.
       const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, '#03101a');
-      bg.addColorStop(0.55, '#051724');
-      bg.addColorStop(1, '#081d29');
+      bg.addColorStop(0, '#04120c');
+      bg.addColorStop(0.55, '#081d14');
+      bg.addColorStop(1, '#0c291b');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
@@ -165,7 +165,7 @@
       ctx.fillRect(0, 0, W, H);
 
       // Cuadrícula de puntos tenue.
-      ctx.fillStyle = 'rgba(190,235,240,0.09)';
+      ctx.fillStyle = 'rgba(255,236,190,0.08)';
       for (let yy = ch * 1.2; yy < H; yy += ch * 2.4) {
         for (let xx = cw * 1.1; xx < W; xx += cw * 2.2) ctx.fillRect(Math.round(xx), Math.round(yy), 1, 1);
       }
@@ -197,7 +197,7 @@
         const sx = Math.round(hash1(i * 3.1 + 1) * W);
         const sy = Math.round(hash1(i * 7.3 + 4) * H * 0.34);
         const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * (0.7 + (i % 5) * 0.2) + i * 2.1));
-        ctx.fillStyle = i % 4 === 0 ? css(C.gold, 0.8 * tw) : 'rgba(225,244,255,' + (0.75 * tw).toFixed(3) + ')';
+        ctx.fillStyle = i % 4 === 0 ? css(C.gold, 0.8 * tw) : 'rgba(255,244,220,' + (0.75 * tw).toFixed(3) + ')';
         const sz = i % 5 === 0 ? 2 : 1;
         ctx.fillRect(sx, sy, sz, sz);
       }
@@ -211,7 +211,7 @@
           const glyphs = ['~', '.', '^', '_', "'"];
           const g = glyphs[Math.floor(hash1(c * 5.9 + r * 2.3) * glyphs.length)];
           const mixv = hash1(c * 9.1 + r * 4.4);
-          ctx.fillStyle = css(mixRgb(st[2], [226, 244, 248], 0.7), 0.3 + mixv * 0.34);
+          ctx.fillStyle = css(mixRgb(st[2], [255, 246, 222], 0.7), 0.3 + mixv * 0.34);
           ctx.fillText(g, (c + 0.5) * cw + 1, (r + 0.55) * ch + Math.sin(c * 0.7 + t * 1.1) * 0.8);
         }
       }
@@ -221,11 +221,11 @@
       const fontPx = Math.round(cw * 0.98);
       ctx.font = '700 ' + fontPx + 'px "Space Mono", ui-monospace, monospace';
       const greenSteps = [
-        mixRgb([228, 255, 176], st[0], 0.35),
-        mixRgb([126, 236, 164], st[1], 0.3),
-        mixRgb([52, 206, 168], st[1], 0.25),
-        mixRgb([24, 154, 140], st[2], 0.25),
-        mixRgb([18, 112, 116], st[2], 0.25)
+        mixRgb([224, 250, 180], st[0], 0.30),
+        mixRgb([120, 226, 160], st[1], 0.28),
+        mixRgb([48, 190, 146], st[1], 0.22),
+        mixRgb([24, 146, 112], st[2], 0.22),
+        mixRgb([18, 104, 86], st[2], 0.22)
       ];
       const Hf = this.botR - this.topR;
 
@@ -294,11 +294,11 @@
         const f = this.flakes[i];
         if (i % 5 === 0) {
           const glyphs = ['*', '.', '+'];
-          ctx.fillStyle = 'rgba(226,247,255,' + f.a.toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(255,246,228,' + f.a.toFixed(3) + ')';
           ctx.font = '700 ' + Math.round(fontPx * 0.8) + 'px "Space Mono", monospace';
           ctx.fillText(glyphs[i % 3], f.x, f.y);
         } else {
-          ctx.fillStyle = 'rgba(226,246,255,' + f.a.toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(255,246,228,' + f.a.toFixed(3) + ')';
           ctx.fillRect(Math.round(f.x), Math.round(f.y), f.s, f.s);
         }
       }
@@ -335,8 +335,8 @@
       const baseY = Math.round((this.groundR + 0.4) * this.cellH);
       const cx = Math.round(this.mid * this.cellW + this.cellW * 0.5);
       const boxes = [
-        { cx: cx - this.cellW * 3.3, w: 5, h: 4, body: '#ff5c7a', lid: '#ff8fa3', rib: '#ffeccf' },
-        { cx: cx + this.cellW * 3.5, w: 4, h: 3, body: '#25bfa8', lid: '#66e0cd', rib: '#fff2cf' },
+        { cx: cx - this.cellW * 3.3, w: 5, h: 4, body: '#e25650', lid: '#f28b82', rib: '#ffeccf' },
+        { cx: cx + this.cellW * 3.5, w: 4, h: 3, body: '#3d9b6c', lid: '#7fd6a0', rib: '#fff2cf' },
         { cx: cx + this.cellW * 5.2, w: 5, h: 5, body: '#f2b84b', lid: '#ffd777', rib: '#9c4a23' }
       ];
       for (let b = 0; b < boxes.length; b++) {

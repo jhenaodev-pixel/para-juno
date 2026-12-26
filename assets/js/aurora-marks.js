@@ -59,8 +59,8 @@
     const cxOf = (i) => xs[i];
 
     // 1) Sombra oscura que separa las letras de la aurora.
-    ctx.fillStyle = 'rgba(2,9,16,0.9)';
-    ctx.shadowColor = 'rgba(2,8,15,0.95)';
+    ctx.fillStyle = 'rgba(4,14,9,0.9)';
+    ctx.shadowColor = 'rgba(3,10,7,0.95)';
     ctx.shadowBlur = size * 0.5;
     ctx.shadowOffsetY = Math.max(1, size * 0.07);
     for (let i = 0; i < chars.length; i++) ctx.fillText(chars[i], cxOf(i), baseY);
@@ -123,17 +123,17 @@
     // Marco interior.
     const ix = x0 + 5 * u, iy = y0 + 5 * u, iw = sw - 10 * u, ih = sh - 10 * u;
     const grd = ctx.createLinearGradient(0, iy, 0, iy + ih);
-    grd.addColorStop(0, '#0c4350');
-    grd.addColorStop(0.62, '#0b3346');
-    grd.addColorStop(1, '#092838');
+    grd.addColorStop(0, '#123a28');
+    grd.addColorStop(0.62, '#0d2b1e');
+    grd.addColorStop(1, '#081f15');
     ctx.fillStyle = grd;
     ctx.fillRect(ix, iy, iw, ih);
 
     // Mini aurora de bandas pixeladas dentro del sello.
     const bands = [
-      [0.15, 0.31, '#2be2c4', 0.5],
-      [0.29, 0.2, '#eaff9a', 0.36],
-      [0.72, 0.14, '#ff7ac8', 0.3]
+      [0.15, 0.31, '#5cc98a', 0.5],
+      [0.29, 0.2, '#ffd166', 0.36],
+      [0.72, 0.14, '#e35852', 0.32]
     ];
     for (let b = 0; b < bands.length; b++) {
       const [a, bb, col, al] = bands[b];
@@ -149,7 +149,7 @@
 
     // Nieve y árbol de píxeles.
     const groundY = iy + ih - 7.5 * u;
-    ctx.fillStyle = '#e9f3ee';
+    ctx.fillStyle = '#fff4e0';
     ctx.fillRect(ix, groundY, iw, 1.6 * u);
     const cx = ix + iw * 0.5;
     const tw = 3.2 * u;
@@ -160,12 +160,12 @@
     for (let i = tiers.length - 1; i >= 0; i--) {
       const [tw2, th2] = tiers[i];
       const baseW = tw2 * u, baseH = th2 * u;
-      ctx.fillStyle = i === 1 ? '#2fb391' : i === 2 ? '#7fe0a2' : '#1f927b';
+      ctx.fillStyle = i === 1 ? '#2f8a5e' : i === 2 ? '#7fd6a0' : '#1f6b49';
       for (let r = 0; r < 5; r++) {
         const f = (r + 1) / 5;
         ctx.fillRect(cx - (baseW * f) / 2, ty - baseH + r * (baseH / 5), baseW * f, baseH / 5 + 0.6);
       }
-      ctx.fillStyle = '#e9f6ee';
+      ctx.fillStyle = '#fff4e0';
       for (let r = 0; r < 2; r++) {
         const f = (r + 1) / 5;
         ctx.fillRect(cx - (baseW * f) / 2, ty - baseH + r * (baseH / 5), baseW * f * 0.55, 1.0 * u);
@@ -234,7 +234,7 @@
     const signY = H - H * 0.034;
     ctx.shadowColor = 'transparent';
     ctx.shadowBlur = 0;
-    ctx.fillStyle = 'rgba(3,13,22,0.62)';
+    ctx.fillStyle = 'rgba(4,14,9,0.62)';
     ctx.fillRect(W * 0.5 - signW / 2 - 12 * k, signY - 7.5 * k, signW + 24 * k, 15 * k);
     ctx.fillStyle = 'rgba(255,243,214,0.86)';
     ctx.fillText(sign, W * 0.5, signY + 0.5);

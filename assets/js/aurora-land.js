@@ -96,10 +96,10 @@
     const vw = scene.vw, vh = scene.vh, L = scene.layout, cols = scene.cols;
     const hzY = L.hz * vh;
     const baseY = (L.hz + 0.08) * vh;
-    const dark = mixRgb([9, 30, 48], cols.cyan, 0.10);
-    const snowHi = mixRgb([214, 235, 242], cols.teal, 0.26);
-    const snowLo = mixRgb([108, 140, 164], cols.cyan, 0.28);
-    const rim = mixRgb(cols.snowLit, cols.lime, 0.34);
+    const dark = mixRgb([12, 32, 28], cols.cyan, 0.08);
+    const snowHi = mixRgb([248, 240, 226], cols.teal, 0.18);
+    const snowLo = mixRgb([142, 146, 154], cols.cyan, 0.16);
+    const rim = mixRgb(cols.snowLit, cols.teal, 0.35);
 
     for (let x = 0; x < vw; x++) {
       const nx = x / vw;
@@ -127,8 +127,8 @@
     const vw = scene.vw, vh = scene.vh, L = scene.layout, cols = scene.cols;
     const hzY = L.hz * vh;
     const baseY = Math.round(L.shoreN * vh) + 2;
-    const dark = mixRgb([7, 24, 38], cols.teal, 0.07);
-    const snow = mixRgb(cols.snowShade, [215, 235, 240], 0.4);
+    const dark = mixRgb([9, 26, 22], cols.teal, 0.06);
+    const snow = mixRgb(cols.snowShade, [246, 240, 228], 0.4);
     for (let x = 0; x < vw; x++) {
       const nx = x / vw;
       const hN = ridgeHeight(MID_PEAKS, nx) + (hash1(x * 2.71 + 1.1) - 0.5) * 0.006;
@@ -158,13 +158,13 @@
       l.fillStyle = css(mixRgb(c, [255, 249, 238], 0.5), 0.85);
       l.fillRect(x, y0, 1, 1);
       // sombra que se acerca a la orilla
-      l.fillStyle = css(mixRgb(cols.snowShade, [10, 34, 52], 0.35), 0.42);
+      l.fillStyle = css(mixRgb(cols.snowShade, [8, 26, 22], 0.35), 0.42);
       l.fillRect(x, shoreY - 1, 1, 1);
-      l.fillStyle = css(mixRgb(cols.snowShade, [10, 34, 52], 0.35), 0.22);
+      l.fillStyle = css(mixRgb(cols.snowShade, [8, 26, 22], 0.35), 0.22);
       l.fillRect(x, shoreY - 3, 1, 2);
     }
     // Línea de orilla.
-    l.fillStyle = css(mixRgb(cols.snowShade, [6, 20, 34], 0.55), 0.95);
+    l.fillStyle = css(mixRgb(cols.snowShade, [4, 16, 12], 0.55), 0.95);
     l.fillRect(0, shoreY, vw, 1);
   };
 

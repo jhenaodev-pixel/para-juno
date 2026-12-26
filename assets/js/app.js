@@ -403,11 +403,17 @@
     postalScene.setPalette(key);
     tree.setPalette(key);
     if (!playing) {
+      /* En pausa no hay bucle: completamos el cambio y repintamos las tres escenas al instante. */
       heroScene.finishPalette();
       postalScene.finishPalette();
       tree.finishPalette();
+      heroScene.render();
+      postalScene.render();
+      tree.render();
+      dirty.hero = dirty.postal = dirty.tree = false;
+    } else {
+      invalidateAll();
     }
-    invalidateAll();
     if (tell) announce('Aurora ' + AN.PALETTES[key].label + ' seleccionada.');
   }
   paletteInputs.forEach((input) => {
@@ -416,11 +422,11 @@
     });
   });
 
-  /* ---------- Viento solar ---------- */
+  /* ---------- Ventisca de nieve ---------- */
   function windWordFor(v) {
     if (v < 28) return 'Brisa';
-    if (v < 72) return 'Constante';
-    return 'Tormenta';
+    if (v < 72) return 'Copos';
+    return 'Ventisca';
   }
   function setWind(v, tell) {
     v = Math.min(100, Math.max(0, Math.round(v)));
@@ -433,12 +439,12 @@
     }
     windRange.style.setProperty('--fill', v + '%');
     windNum.textContent = String(v);
-    windOutput.setAttribute('aria-label', 'Viento solar: ' + v + ', ' + windWordFor(v).toLowerCase());
+    windOutput.setAttribute('aria-label', 'Ventisca de nieve: ' + v + ' por ciento, ' + windWordFor(v).toLowerCase());
     const word = windWordFor(v);
     windWord.textContent = word;
     invalidate('hero');
     invalidate('postal');
-    if (tell) announce('Viento solar: ' + v + ' por ciento, ' + word.toLowerCase() + '.');
+    if (tell) announce('Ventisca de nieve: ' + v + ' por ciento, ' + word.toLowerCase() + '.');
   }
   windRange.addEventListener('input', () => setWind(Number(windRange.value), false));
   windRange.addEventListener('change', () => setWind(Number(windRange.value), true));
@@ -599,22 +605,60 @@
     if (!document.hidden) { last = 0; wake(); }
   });
 
-  /* ---------- Cabecera al hacer scroll ---------- */
+  /* ---------- Cabecera y progreso al hacer scroll ---------- */
+  const scrollProgress = $('scrollProgress');
   let scrollTicking = false;
   function onScroll() {
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(() => {
       scrollTicking = false;
-      header.classList.toggle('is-scrolled', window.scrollY > 28);
+      const y = window.scrollY || window.pageYOffset || 0;
+      header.classList.toggle('is-scrolled', y > 28);
+      if (scrollProgress) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+        scrollProgress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      }
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
+
+  /* ---------- Revelado suave al entrar en pantalla ---------- */
+  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+  document.querySelectorAll('[data-reveal-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll('[data-reveal]'));
+    items.forEach((el, i) => {
+      el.style.setProperty('--rd', Math.min(i, 6) * 45 + 'ms');
+    });
+  });
+  let revealIO = null;
+  function revealAll() {
+    if (revealIO) { revealIO.disconnect(); revealIO = null; }
+    for (const el of revealEls) el.classList.add('is-in');
+    document.documentElement.classList.remove('reveal-ready');
+  }
+  function setupReveal() {
+    if (!revealEls.length) return;
+    if (mq.matches || !('IntersectionObserver' in window)) { revealAll(); return; }
+    document.documentElement.classList.add('reveal-ready');
+    revealIO = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue;
+        en.target.classList.add('is-in');
+        revealIO.unobserve(en.target);
+      }
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+    revealEls.forEach((el) => revealIO.observe(el));
+  }
+  setupReveal();
 
   /* ---------- Preferencia de movimiento reducido ---------- */
   function onMotionPref(e) {
     if (e.matches) {
+      revealAll();
       if (playing) setPlaying(false, false);
       announce('Animación en pausa según tu preferencia de movimiento reducido. Pulsa Reanudar para verla.');
     }
@@ -636,7 +680,7 @@
     windRange.style.setProperty('--fill', Math.round(state.wind * 100) + '%');
     windNum.textContent = String(Math.round(state.wind * 100));
     windWord.textContent = windWordFor(Math.round(state.wind * 100));
-    windOutput.setAttribute('aria-label', 'Viento solar: ' + Math.round(state.wind * 100) + ', ' + windWordFor(Math.round(state.wind * 100)).toLowerCase());
+    windOutput.setAttribute('aria-label', 'Ventisca de nieve: ' + Math.round(state.wind * 100) + ' por ciento, ' + windWordFor(Math.round(state.wind * 100)).toLowerCase());
     applyPauseUI();
     applyWish(wishInput.value, false);
     setSongVolume(SONG_DEFAULT_VOLUME, false);
